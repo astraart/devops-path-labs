@@ -24,11 +24,13 @@
 sudo snap install lxd && sudo lxd init --auto && sudo usermod -aG lxd "$USER"
 ```
 
-Перезайдите в систему, чтобы группа `lxd` применилась. Terraform ставится по [инструкции HashiCorp](https://developer.hashicorp.com/terraform/install), Ansible — из пакетов Ubuntu:
+Terraform ставится по [инструкции HashiCorp](https://developer.hashicorp.com/terraform/install), Ansible — через pipx: пакет `ansible` из apt в Ubuntu 24.04 даёт ansible-core 2.16, у которой закончилась поддержка, а pipx ставит последнюю версию, совместимую с системным Python 3.12 (ansible-core 2.21):
 
 ```bash
-sudo apt install -y ansible
+sudo apt install -y pipx && pipx install --include-deps ansible && pipx ensurepath
 ```
+
+Перезайдите в систему: так применится группа `lxd`, а каталог `~/.local/bin` с командами Ansible попадёт в PATH.
 
 Ключ для Ansible, если его ещё нет:
 
