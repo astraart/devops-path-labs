@@ -8,7 +8,7 @@ lab_init real.teamwork "$@"
 
 REPO="${2:-$H/team-lab}"
 readme() { local n; n="$(grep -c '^## ' "$REPO/README.md")"; [[ "$n" -ge 4 ]]; }
-runbook() { grep -qiE '^## (эскалация|escalation)' "$REPO"/docs/runbook/*.md; }
+runbook() { grep -qE '^## ([Ээ]скалация|[Ee]scalation)' "$REPO"/docs/runbook/*.md; }
 adr() {
     local f s
     f="$(find "$REPO/docs/adr" -maxdepth 1 -name '0001-*.md' | head -n 1)"
