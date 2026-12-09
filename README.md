@@ -11,6 +11,7 @@
 | `labs/<практика>/check.sh` | проверка практики: печатает, что выполнено, и код для приложения |
 | `labs/<практика>-fix/break.sh` | учебная поломка для ступени «Почини сломанное» — только для учебной машины |
 | `labs/<практика>-project/check.sh` | проверка мини-проекта: ваш репозиторий (`~/notes-stack`, `~/server-bootstrap`) и состояние машины |
+| `labs/real.zabbix/check.sh`, `labs/real.patroni/check.sh` | мини-проекты по темам: Zabbix 7.0 в Docker Compose (читает базу Zabbix через `docker exec … psql`, только `SELECT`) и кластер Patroni с etcd и HAProxy (читает REST API Patroni, здоровье etcd и статистику HAProxy на `127.0.0.1`) |
 | `projects/<проект>/` | проекты в портфолио: задание (`README.md`), заготовка (`starter/`) и проверка (`check.sh`) |
 | `lib/common.sh` | общие функции проверок и формула кода |
 | `lib/breaking.sh` | общие функции поломок: файл-метка, подтверждение, отметка для проверки |
