@@ -11,7 +11,8 @@ lab_init real.restic "$@"
 
 dk() { docker "$@" 2>/dev/null || as_root docker "$@"; }
 # restic с переменными из /etc/restic/env — файл читает только root.
-rs() { as_root bash -c 'set -a; . /etc/restic/env; set +a; exec restic "$@"' restic "$@"; }
+# timeout: если rest-server недоступен, restic повторяет запросы до 15 минут; проверке хватит 30 секунд.
+rs() { as_root bash -c 'set -a; . /etc/restic/env; set +a; exec timeout 30 restic "$@"' restic "$@"; }
 
 version() {
     local v
